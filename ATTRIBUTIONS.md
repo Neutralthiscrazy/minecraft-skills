@@ -1,15 +1,16 @@
 # Attributions
 
-This repository vendors **5 of 13** `SKILL.md` files from
+This repository vendors **5 of 13** skill **bundles** from
 [Jahrome907/minecraft-agent-skills](https://github.com/Jahrome907/minecraft-agent-skills)
-to provide a curated, no-overlap Minecraft development skill bundle
-installable via a single `npx skills add` command.
+— each bundle is a complete subdir tree (`SKILL.md` + `references/*.md` +
+`scripts/*.sh|mjs`) — so a single `npx skills add` lands a curated,
+no-overlap Minecraft development kit with **18 vendored files** total.
 
 ## Upstream: Jahrome907/minecraft-agent-skills
 
 - **Source repository**: <https://github.com/Jahrome907/minecraft-agent-skills>
 - **License**: MIT (Copyright 2026 Jahrome907)
-- **Vendored subset**: 5 of 13 SKILL.md files (see Vendored skills below)
+- **Vendored subset**: 5 of 13 skill bundles (18 vendored files total — see Vendored bundles below)
 - **Why this subset, not the full 13**: To avoid content overlap. The full
   upstream bundle has 5 strong-subset pairs and 3 partial-overlap pairs that
   make installing the full bundle redundant for most buyers. We picked the 5
@@ -44,15 +45,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Vendored skill files (5 of 13)
+### Vendored skill bundles (5 of 13)
 
-| Vendored directory            | Upstream path                                       |
-|-------------------------------|-----------------------------------------------------|
-| `minecraft-plugin-dev/`       | `.agents/skills/minecraft-plugin-dev/SKILL.md`     |
-| `minecraft-modding/`          | `.agents/skills/minecraft-modding/SKILL.md`        |
-| `minecraft-multiloader/`      | `.agents/skills/minecraft-multiloader/SKILL.md`    |
-| `minecraft-datapack/`         | `.agents/skills/minecraft-datapack/SKILL.md`       |
-| `minecraft-testing/`          | `.agents/skills/minecraft-testing/SKILL.md`        |
+Each row = 1 vendored subdir. The "Files" column counts every item landing in
+the agent's `~/.claude/skills/<skill>/` (or equivalent) after `npx skills add`.
+All files are byte-identical with upstream HEAD at vendor time.
+
+| Bundle dir                | Upstream path                                       | Files |
+|---------------------------|-----------------------------------------------------|------:|
+| `minecraft-plugin-dev/`   | `plugins/minecraft-codex-skills/skills/minecraft-plugin-dev/`   | 3 |
+| `minecraft-modding/`      | `plugins/minecraft-codex-skills/skills/minecraft-modding/`      | 6 |
+| `minecraft-multiloader/`  | `plugins/minecraft-codex-skills/skills/minecraft-multiloader/`  | 3 |
+| `minecraft-datapack/`     | `plugins/minecraft-codex-skills/skills/minecraft-datapack/`     | 3 |
+| `minecraft-testing/`      | `plugins/minecraft-codex-skills/skills/minecraft-testing/`      | 3 |
+
+Per-bundle file inventory:
+
+| Bundle                    | SKILL.md | `references/`                                    | `scripts/`                                     |
+|---------------------------|:--------:|--------------------------------------------------|------------------------------------------------|
+| `minecraft-plugin-dev/`   | ✓        | `runtime-patterns.md`                            | `validate-plugin-layout.sh`                    |
+| `minecraft-modding/`      | ✓ (Forge 1.20.1 lane restored) | `common-patterns.md`, `fabric-api.md`, **`forge-1.20.1-api.md`**, `neoforge-api.md` | `check-build.sh` |
+| `minecraft-multiloader/`  | ✓        | `architectury-reference.md`                      | `check-version-sanity.sh`                      |
+| `minecraft-datapack/`     | ✓        | —                                                | `jq-shim.mjs`, `validate-datapack.sh`          |
+| `minecraft-testing/`      | ✓        | `test-layouts.md`                                | `validate-test-layout.sh`                      |
 
 ### NOT vendored (8 of 13, with reason)
 
@@ -70,15 +85,20 @@ Jahrome907 bundle separately: `npx skills add Jahrome907/minecraft-agent-skills 
 
 ## Re-syncing with upstream
 
-The `SKILL.md` files are snapshots at vendor time. To refresh from upstream:
+The bundle files are byte-identical snapshots at vendor time. To refresh
+from upstream:
 
 1. `GET https://api.github.com/repos/Jahrome907/minecraft-agent-skills/git/trees/main?recursive=1`
-2. For each `.agents/skills/<name>/SKILL.md` we vendored, replace the
-   corresponding file in this repo's `<name>/` directory
-3. Update the `Vendored at:` timestamp below
-4. Re-evaluate dropped skills for any that the upstream author newly enriched
+2. For each `<skill>/` we vendored, replace the entire subdir tree
+   (`SKILL.md` + every `references/*.md` + every `scripts/*.sh|mjs`) by
+   `curl https://raw.githubusercontent.com/Jahrome907/minecraft-agent-skills/main/plugins/minecraft-codex-skills/skills/<skill>/<file>`
+3. Verify byte-equality per file (`sha256sum` ours vs. downloaded)
+4. Update the `Vendored at:` timestamp below
+5. Re-evaluate dropped skills for any that the upstream author newly enriched
+6. Update `README.md` bundle layout + `ATTRIBUTIONS.md` per-bundle tables accordingly
 
-**Vendored at**: 2026-06-29
+**Vendored at**: 2026-06-30
+**Top-of-tree re-sync**: 2026-06-30 (restored full per-skill bundles; Forge 1.20.1 re-included in `minecraft-modding/` after upstream PR #9)
 **Upstream HEAD at vendor time**: refer to git log of `Jahrome907/minecraft-agent-skills` main branch
 
 ## Author

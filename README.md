@@ -1,10 +1,13 @@
 # Minecraft Skills (by Neutralthiscrazy)
 
 A single-command installer for a **carefully curated set of 5 Minecraft
-development skills** vetted for zero content overlap. Vendored from
+development skill bundles** — each bundle ships the full upstream subdir
+tree (`SKILL.md` + `references/*.md` + `scripts/*.sh|mjs`) for **18 vendored
+files** total — vetted for zero content overlap. Vendored from
 [Jahrome907/minecraft-agent-skills](https://github.com/Jahrome907/minecraft-agent-skills)
 (MIT-licensed) so NeutralBeats API-key buyers get a focused MC dev toolkit
-without sifting through 13 related-but-overlapping skills.
+with lint-grade validators and reference cheat-sheets, without sifting
+through 13 related-but-overlapping upstream skills.
 
 ## Install
 
@@ -58,18 +61,37 @@ If buyers need any of the dropped skills, Jahrome907's full bundle is one
 ├── LICENSE                  # MIT (wrapper repo)
 ├── ATTRIBUTIONS.md          # upstream credits + license reproduction
 ├── README.md               # this file
-└── 5 vendored skill directories:
-    ├── minecraft-plugin-dev/SKILL.md
-    ├── minecraft-modding/SKILL.md
-    ├── minecraft-multiloader/SKILL.md
-    ├── minecraft-datapack/SKILL.md
-    └── minecraft-testing/SKILL.md
+└── 5 vendored skill bundles (18 files total, byte-identical to upstream HEAD):
+    ├── minecraft-plugin-dev/
+    │   ├── SKILL.md
+    │   ├── references/runtime-patterns.md
+    │   └── scripts/validate-plugin-layout.sh
+    ├── minecraft-modding/   (Forge 1.20.1 lane restored 2026-06-30)
+    │   ├── SKILL.md
+    │   ├── references/{common-patterns, fabric-api, forge-1.20.1-api, neoforge-api}.md
+    │   └── scripts/check-build.sh
+    ├── minecraft-multiloader/
+    │   ├── SKILL.md
+    │   ├── references/architectury-reference.md
+    │   └── scripts/check-version-sanity.sh
+    ├── minecraft-datapack/
+    │   ├── SKILL.md
+    │   ├── scripts/jq-shim.mjs
+    │   └── scripts/validate-datapack.sh
+    └── minecraft-testing/
+        ├── SKILL.md
+        ├── references/test-layouts.md
+        └── scripts/validate-test-layout.sh
 ```
 
-Each `<name>/SKILL.md` is the canonical skill published by
+Each `<name>/` is the canonical skill bundle published by
 [Jahrome907](https://github.com/Jahrome907/minecraft-agent-skills) under MIT
-license. Updated upstream contents propagate via Jahrome907's repository; we
-sync here periodically (see `ATTRIBUTIONS.md` for protocol).
+license — vendored byte-identical with upstream HEAD at the time of the
+most recent `Re-syncing with upstream` (see `ATTRIBUTIONS.md`). Updated
+upstream contents propagate via Jahrome907's repository; we sync here
+periodically. Run individual scripts directly (e.g. `bash
+~/.claude/skills/minecraft-plugin-dev/scripts/validate-plugin-layout.sh`)
+to lint a project.
 
 ## Author
 
