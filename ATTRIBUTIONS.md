@@ -99,6 +99,7 @@ from upstream:
 
 **Vendored at**: 2026-06-30
 **Top-of-tree re-sync**: 2026-06-30 (restored full per-skill bundles; Forge 1.20.1 re-included in `minecraft-modding/` after upstream PR #9)
+**Repository status**: ⚠️ DEPRECATED — superseded by upstream Jahrome907/minecraft-agent-skills; the FunPay wizard now installs directly from upstream (13 skill bundles, Forge 1.20.1 lane active). This wrapper is preserved for historical reference only and will NOT be re-synced.
 **Upstream HEAD at vendor time**: refer to git log of `Jahrome907/minecraft-agent-skills` main branch
 
 ## Author

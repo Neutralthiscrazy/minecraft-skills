@@ -1,5 +1,44 @@
 # Minecraft Skills (by Neutralthiscrazy)
 
+> ## ⚠️ DEPRECATED — 2026-06-30
+>
+> This curated 5-of-13 wrapper is **no longer the recommended install path**
+> for Minecraft development skills. Use the upstream repository directly:
+>
+> ```bash
+> # install command end-users should run now
+> npx skills add Jahrome907/minecraft-agent-skills -g -a <claude-code|opencode|codex>
+> ```
+>
+> The upstream
+> [`Jahrome907/minecraft-agent-skills`](https://github.com/Jahrome907/minecraft-agent-skills)
+> is actively maintained (13 skill bundles including a Forge 1.20.1 lane
+> added in upstream PR #9 on 2026-06-29) and covers the full Minecraft
+> dev surface — server-admin, world-generation, world-edit, essentials-ops,
+> imagegen, resource-pack, commands-scripting, ci-release, plus the 5 that
+> this wrapper used to curate.
+>
+> FunPay wizard (`/opt/docs-site`) already routes users to upstream.
+>
+> **This repo is kept for historical reference only.** Last HEAD
+> (`5593e8c`) snapshot 18 vendored files matching upstream as of
+> 2026-06-30. It will NOT be re-synced or maintained.
+>
+> ---
+>
+> ### Quick install (deprecated — see warning above)
+>
+> ```bash
+> # Claude Code
+> npx skills add Neutralthiscrazy/minecraft-skills -g -a claude-code -y
+>
+> # OpenCode
+> npx skills add Neutralthiscrazy/minecraft-skills -g -a opencode -y
+>
+> # Codex
+> npx skills add Neutralthiscrazy/minecraft-skills -g -a codex -y
+> ```
+
 A single-command installer for a **carefully curated set of 5 Minecraft
 development skill bundles** — each bundle ships the full upstream subdir
 tree (`SKILL.md` + `references/*.md` + `scripts/*.sh|mjs`) for **18 vendored
